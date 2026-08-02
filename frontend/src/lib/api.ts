@@ -1,7 +1,10 @@
 import type { ChunkRequest, ChunkResponse } from '../types'
 
+/** Set on Vercel as VITE_API_URL (e.g. https://chunking-assingnment.onrender.com). Empty = same-origin / Vite proxy. */
+const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ?? ''
+
 export async function chunkText(request: ChunkRequest): Promise<ChunkResponse> {
-  const res = await fetch('/api/chunk', {
+  const res = await fetch(`${API_BASE}/api/chunk`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(request),
